@@ -1,0 +1,1 @@
+{"name":"titancodes-developer-tools","version":"1.1.0","private":true,"scripts":{"build:yaml":"esbuild node_modules/yaml/browser/index.js --bundle --format=iife --global-name=TCDTYaml --minify --outfile=assets/vendor/yaml.min.js","test":"node tests/engine.test.cjs && node tests/companions.test.cjs"},"devDependencies":{"yaml":"2.8.2","esbuild":"0.27.2"}}

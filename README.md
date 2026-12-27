@@ -1,12 +1,12 @@
 # Titan Codes Developer Tools
 
-Free browser tools for WordPress: JSON to Excel and an isolated HTML/CSS/JavaScript playground.
+Free browser tools for WordPress: JSON to Excel, CSV/Excel to JSON, YAML ↔ JSON, and an isolated HTML/CSS/JavaScript playground.
 
 ## Installation
 
 Zip this folder as `titancodes-developer-tools`, upload through Plugins > Add Plugin > Upload Plugin, and activate. Activation idempotently creates `/tools/`, `/tools/json-to-excel/`, and `/tools/html-editor/`, plus a Tools entry in the primary menu. Existing unrelated pages are never overwritten. If a URL conflicts, resolve it before reactivating. No data is deleted on deactivation.
 
-Shortcodes: `[tc_tools_hub]`, `[tc_json_to_excel]`, `[tc_html_editor]`.
+Shortcodes: `[tc_tools_hub]`, `[tc_json_to_excel]`, `[tc_html_editor]`, `[tc_csv_to_json]`, `[tc_yaml_to_json]`. Version 1.1.0 adds `/tools/csv-to-json/` and `/tools/yaml-to-json/` on the next administrator request after an update. Existing page content/metadata and Tools menu entries are preserved. No database migration or conversion endpoint.
 
 Requires WordPress 6.0+, PHP 7.4+, and a modern browser with Web Workers, Blob downloads and iframe sandbox support. The plugin page template targets the Titan Codes header/footer wrappers.
 
@@ -39,3 +39,19 @@ Official sources: https://codemirror.net/ and https://docs.sheetjs.com/docs/gett
 ## Release and rollback
 
 Build a ZIP with the top-level plugin directory, excluding `.git`, development test outputs and credentials. Save the previous release before updating. To roll back, reinstall that plugin ZIP. Deactivation preserves pages/menu/content; remove the Tools menu link or unpublish the new pages if taking the tools offline. Website theme/content corrections and private snapshots are maintained separately from this public source repository.
+
+## CSV/Excel to JSON (1.1.0)
+
+UTF-8 CSV/TSV paste or upload; XLSX upload and one selected sheet. First-row editable headers or generated column_N names; final keys must be unique and nonempty. Default output preserves displayed text. Optional safe number/Boolean inference retains dates, leading-zero strings, underflow and high-precision values as text. Empty cells are null; wholly empty rows are omitted. Formula cells use saved results only, never recalculated; missing cached results are null and a warning explains stale caches. Cell errors are visible text; merged cells use the anchor only; hidden rows/columns are included.
+
+Limits: 10 MiB compressed/input bytes, 10,000 data rows, 1,000 columns, one million rectangular cells, 25 MiB JSON output; preview100rows/50columns. ZIP central directory must declare at most64MiB expanded content and20,000entries. ZIP64 and encryption unsupported. These bounds and cancellation reduce risk but cannot guarantee memory availability on every device. Strictly check declared ranges before building arrays. Never silently truncate.
+
+## YAML/JSON (1.1.0)
+
+Validate, format, convert, copy/download, clear. One UTF-8 document; 2MiB input, depth30, 100,000nodes, output10MiB. Local MIT `yaml`2.8.2 bundled with esbuild0.27.2. YAML formatting retains ordinary comments/structure. Conversion accepts JSON-compatible values and rejects aliases, custom tags, duplicate/nonstring keys, nonfinite values, multiple documents and precision-losing numbers. JSON syntax is strict. Numeric rejection is conservative (unsafe integers or more than15significant decimal digits); no silent rounding or number-to-string coercion. YAML syntax validation has fewer restrictions than conversion; it is not Compose/Kubernetes schema validation.
+
+Rebuild YAML vendor bundle using pinned dependencies in `package.json`: `npm install`, then `npm run build:yaml`. Never deploy node_modules. MIT license is assets/vendor/YAML-LICENSE. Run `node tests/companions.test.cjs` for spreadsheet/YAML worker regression checks, plus the original engine suite.
+
+## Changelog
+
+1.1.0: two companion converters and hub cards, per-page assets, bounded workers and idempotent creation of new pages on upgrade. Existing HTML preview policies and existing page metadata remain unchanged.
