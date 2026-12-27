@@ -1,13 +1,13 @@
 /* GPL-2.0-or-later */
-importScripts('import-engine.js');
+importScripts('import-engine.js?ver=1.1.0');
 self.onmessage = function (event) {
   try {
     const p = event.data; let data;
     if (p.kind === 'csv') data = TCDTImport.csv(p.text, p.delimiter);
     else {
       if (p.buffer.byteLength > TCDTImport.limits.bytes) throw Error('Input exceeds 10 MiB.');
-      TCDTImport.zipGuard(p.buffer); importScripts('vendor/xlsx.full.min.js');
-      const book = XLSX.read(p.buffer, { type: 'array', cellNF: true, cellText: true, cellFormula: true, cellDates: false, bookVBA: false });
+      TCDTImport.zipGuard(p.buffer); importScripts('vendor/xlsx.full.min.js?ver=0.20.3');
+      const book = XLSX.read(p.buffer, { type: 'array', cellNF: true, cellText: true, cellStyles: true, cellFormula: true, cellDates: false, bookVBA: false });
       if (p.action === 'inspect') { self.postMessage({ ok: true, sheets: book.SheetNames }); return; }
       const sheet = book.Sheets[p.sheet]; if (!sheet) throw Error('Select an available worksheet.');
       const warnings = new Set();

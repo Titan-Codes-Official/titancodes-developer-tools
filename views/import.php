@@ -1,5 +1,5 @@
 <?php if (!defined('ABSPATH')) { exit; } ?>
-<section class="tcdt tcdt-companion" data-kind="import" data-worker="<?php echo esc_url(TCDT_URL . 'assets/import-worker.js'); ?>" aria-label="CSV and Excel to JSON converter">
+<section class="tcdt tcdt-companion" data-kind="import" data-worker="<?php echo esc_url(TCDT_URL . 'assets/import-worker.js?ver=' . TCDT_VERSION); ?>" aria-label="CSV and Excel to JSON converter">
   <p class="tcdt-intro">From spreadsheet rows to useful JSON. Choose your sheet, check the field names, and take your data with you.</p>
   <div class="tcdt-trust"><span>Browser-only processing</span><span>No signup</span><span>No file upload</span></div>
   <section class="tcdt-panel"><span class="tcdt-label">01 · INPUT</span><h2>Add CSV or Excel data</h2>

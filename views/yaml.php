@@ -1,5 +1,5 @@
 <?php if (!defined('ABSPATH')) { exit; } ?>
-<section class="tcdt tcdt-companion" data-kind="yaml" data-worker="<?php echo esc_url(TCDT_URL . 'assets/yaml-worker.js'); ?>" aria-label="YAML and JSON converter">
+<section class="tcdt tcdt-companion" data-kind="yaml" data-worker="<?php echo esc_url(TCDT_URL . 'assets/yaml-worker.js?ver=' . TCDT_VERSION); ?>" aria-label="YAML and JSON converter">
   <p class="tcdt-intro">Make configuration data easier to work with. Validate syntax, format a document, or convert between YAML and JSON.</p>
   <div class="tcdt-trust"><span>Browser-only processing</span><span>No signup</span><span>No input upload</span></div>
   <section class="tcdt-panel"><span class="tcdt-label">01 · INPUT</span><h2>Add your document</h2>
