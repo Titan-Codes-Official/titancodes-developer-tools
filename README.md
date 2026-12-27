@@ -55,3 +55,25 @@ Rebuild YAML vendor bundle using pinned dependencies in `package.json`: `npm ins
 ## Changelog
 
 1.1.0: two companion converters and hub cards, per-page assets, bounded workers and idempotent creation of new pages on upgrade. Existing HTML preview policies and existing page metadata remain unchanged.
+
+## Docker Environment Explorer (1.2.0)
+
+Shortcode `[tc_docker_environment]`, path `/tools/docker-compose-environment/`. One Compose file, optional .env, supplied shell KEY=value assignments and up to20 explicitly mapped env_file texts. No network/path loading, runtime/image/CLI inspection, include/extends/multi-file merge or general Compose schema validation. Ordinary anchors/merge keys supported within alias/depth limits. Values in Compose YAML interpolate regardless of quoting; single-quoted .env stays literal. Shell assignments are already evaluated values, not commands. Image ENV and CLI override context remain unknown.
+
+Shows supplied interpolation sources, replaced fields and declared service environment with winning/overridden sources. Missing shell context is unknown unless the user explicitly assumes no other shell variables. Required missing env_file and unsupported inheritance are flagged incomplete. Single-file configuration-selection environment variables are not applied. `format: raw` and `required: false` env_file supported. Booleans in environment mappings must be quoted. Unset/null pass-through values remove lower-priority values when absent under the explicit assumption.
+
+All result values masked by default; per-value reveal is independent of the explicit include-values download checkbox. Default reports contain no `value` fields. Input fields themselves show the supplied text. Never log inputs or errors containing source text; safe parse diagnostics omit values. No input storage or telemetry. Limits:1MiB aggregate supplied text;50services;20fileinputs/references;2,000environment entries/assignments;50,000nodes/operations;depth30;interpolationdepth20;100alias expansion budget;8MiB output;15second worker timeout. Reject rather than silently truncate; tables preview100rows and reports include all accepted entries.
+
+Reference QA uses official Docker Compose v2.39.4 standalone `config --format json`, without starting containers. Five fixture groups cover operators/defaults/empty values, shell/environment/env_file overrides, env_file reference context, quotes/multiline and raw format. Compose config serializes literal dollar signs doubled; comparison normalizes that escaping for displayed values. This is tested-subset evidence, not full Compose/runtime compatibility. The reference executable remains in private QA storage and is not shipped.
+
+## Cron Builder (1.2.0)
+
+Shortcode `[tc_cron_builder]`, path `/tools/cron-builder/`. Original browser engine, no new runtime dependency. Visual five-field builder/presets, expression input, English explanation, named timezone, UTC reference time, next10matches, copy/download/Clear/cancel. Supports `*`, lists, increasing ranges, steps and JAN–DEC/SUN–SAT;Sunday0/7. Literal `*` counts unrestricted; any other day pattern (including steps) counts restricted. Both restricted day fields use OR. Quartz/seconds/years/macros/commands rejected. This calculator's explicit dialect is not a promise about every scheduler.
+
+Uses browser Intl timezone rules. Iterates matching calendar dates, resolves all valid UTC offsets, skips nonexistent wall times and includes both repeated times. Results strictly follow the displayed reference instant. Reference years2000–2100; eight-year horizon, max10results, expression256characters and15second cancellable worker. Shows partial match count/horizon instead of claiming no later runs exist. No jobs installed/executed. Timezone rules depend on the browser's timezone database.
+
+Tests include UTC/Kolkata, day OR, Sunday0/7, leap days/impossible dates, malformed dialects, and both New York and London repeated-time transitions. Synthetic examples contain no real credentials.
+
+## Changelog 1.2.0
+
+Adds Docker Environment Explorer and Cron Builder hub cards/pages, scoped assets and browser workers. Existing tools, theme styles outside new controls and existing page metadata remain intact. The approved site integration also adds one link to the existing Docker article; that content edit is separate from the public plugin activation code.

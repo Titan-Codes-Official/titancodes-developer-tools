@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Titan Codes Developer Tools
  * Description: Browser tools for JSON, spreadsheets, YAML and HTML/CSS/JavaScript. No input uploads or signup.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: Titan Codes
  * Author URI: https://titancodes.com/
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Text Domain: titancodes-tools
  */
 if (!defined('ABSPATH')) { exit; }
-define('TCDT_VERSION', '1.1.0');
+define('TCDT_VERSION', '1.2.0');
 define('TCDT_DIR', plugin_dir_path(__FILE__));
 define('TCDT_URL', plugin_dir_url(__FILE__));
 
@@ -21,6 +21,8 @@ function tcdt_page_definitions() {
         'json-to-excel' => array('JSON to Excel Converter', '[tc_json_to_excel]', 'JSON to Excel Converter — Free & Private | Titan Codes', 'Convert flat or nested JSON to XLSX or CSV. Preview, select and reorder columns. Free browser processing with no file upload to our server.'),
         'csv-to-json' => array('CSV and Excel to JSON Converter', '[tc_csv_to_json]', 'CSV & Excel to JSON Converter — Free & Private | Titan Codes', 'Convert CSV or one Excel worksheet to JSON locally. Edit headers, preserve text, preview records and download JSON with no signup or server upload.'),
         'yaml-to-json' => array('YAML to JSON Converter and Validator', '[tc_yaml_to_json]', 'YAML to JSON & JSON to YAML Converter | Titan Codes', 'Validate, format and convert YAML and JSON in your browser. Clear syntax errors, free downloads and no signup or input upload.'),
+        'docker-compose-environment' => array('Docker Environment Explorer', '[tc_docker_environment]', 'Docker Compose Environment Explorer — Free Tool | Titan Codes', 'Explore Docker Compose variable interpolation and environment overrides from supplied files. Browser-only analysis, masked values and no signup.'),
+        'cron-builder' => array('Cron Builder and Explainer', '[tc_cron_builder]', 'Cron Builder & Explainer — Timezone Run Preview | Titan Codes', 'Build and explain five-field cron schedules. Preview the next ten runs in a selected timezone, copy expressions and download results for free.'),
         'html-editor' => array('Online HTML Editor', '[tc_html_editor]', 'Online HTML, CSS & JavaScript Editor | Titan Codes', 'Write HTML, CSS and JavaScript with an isolated preview. Run, copy and download your work. Free browser-based editor with no registration.'),
     );
 }
@@ -62,7 +64,7 @@ function tcdt_kind() {
     if (!is_singular('page')) { return ''; }
     $post = get_post();
     if (!$post) { return ''; }
-    foreach (array('hub' => 'tc_tools_hub', 'json' => 'tc_json_to_excel', 'html' => 'tc_html_editor', 'import' => 'tc_csv_to_json', 'yaml' => 'tc_yaml_to_json') as $kind => $shortcode) {
+    foreach (array('hub' => 'tc_tools_hub', 'json' => 'tc_json_to_excel', 'html' => 'tc_html_editor', 'import' => 'tc_csv_to_json', 'yaml' => 'tc_yaml_to_json', 'docker' => 'tc_docker_environment', 'cron' => 'tc_cron_builder') as $kind => $shortcode) {
         if (has_shortcode($post->post_content, $shortcode)) { return $kind; }
     }
     return '';
@@ -72,7 +74,9 @@ function tcdt_assets() {
     if (!$kind) { return; }
     wp_enqueue_style('tcdt-tools', TCDT_URL . 'assets/tools.css', array(), TCDT_VERSION);
     if ('hub' === $kind) { return; }
-    if (in_array($kind, array('import', 'yaml'), true)) {
+    if (in_array($kind, array('docker', 'cron'), true)) {
+        wp_enqueue_script('tcdt-cloud', TCDT_URL . 'assets/cloud-tools.js', array(), TCDT_VERSION, true);
+    } elseif (in_array($kind, array('import', 'yaml'), true)) {
         wp_enqueue_script('tcdt-companions', TCDT_URL . 'assets/companions.js', array(), TCDT_VERSION, true);
     } elseif ('html' === $kind) {
         wp_enqueue_style('tcdt-codemirror', TCDT_URL . 'assets/vendor/codemirror.css', array(), '5.65.21');
@@ -104,6 +108,8 @@ add_shortcode('tc_tools_hub', function () { return tcdt_render('hub'); });
 add_shortcode('tc_json_to_excel', function () { return tcdt_render('json'); });
 add_shortcode('tc_csv_to_json', function () { return tcdt_render('import'); });
 add_shortcode('tc_yaml_to_json', function () { return tcdt_render('yaml'); });
+add_shortcode('tc_docker_environment', function () { return tcdt_render('docker'); });
+add_shortcode('tc_cron_builder', function () { return tcdt_render('cron'); });
 add_shortcode('tc_html_editor', function () { return tcdt_render('html'); });
 
 add_action('admin_notices', function () {
