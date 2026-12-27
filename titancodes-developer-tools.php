@@ -18,8 +18,8 @@ define('TCDT_URL', plugin_dir_url(__FILE__));
 function tcdt_page_definitions() {
     return array(
         'tools' => array('Free Developer Tools', '[tc_tools_hub]', 'Free Developer Tools | Titan Codes', 'Free developer tools from Titan Codes. Convert JSON to Excel or experiment with HTML, CSS and JavaScript directly in your browser.'),
-        'json-to-excel' => array('JSON to Excel Converter', '[tc_json_to_excel]', 'JSON to Excel Converter â€” Free & Private | Titan Codes', 'Convert flat or nested JSON to XLSX or CSV. Preview, select and reorder columns. Free browser processing with no file upload to our server.'),
-        'csv-to-json' => array('CSV and Excel to JSON Converter', '[tc_csv_to_json]', 'CSV & Excel to JSON Converter â€” Free & Private | Titan Codes', 'Convert CSV or one Excel worksheet to JSON locally. Edit headers, preserve text, preview records and download JSON with no signup or server upload.'),
+        'json-to-excel' => array('JSON to Excel Converter', '[tc_json_to_excel]', 'JSON to Excel Converter — Free & Private | Titan Codes', 'Convert flat or nested JSON to XLSX or CSV. Preview, select and reorder columns. Free browser processing with no file upload to our server.'),
+        'csv-to-json' => array('CSV and Excel to JSON Converter', '[tc_csv_to_json]', 'CSV & Excel to JSON Converter — Free & Private | Titan Codes', 'Convert CSV or one Excel worksheet to JSON locally. Edit headers, preserve text, preview records and download JSON with no signup or server upload.'),
         'yaml-to-json' => array('YAML to JSON Converter and Validator', '[tc_yaml_to_json]', 'YAML to JSON & JSON to YAML Converter | Titan Codes', 'Validate, format and convert YAML and JSON in your browser. Clear syntax errors, free downloads and no signup or input upload.'),
         'html-editor' => array('Online HTML Editor', '[tc_html_editor]', 'Online HTML, CSS & JavaScript Editor | Titan Codes', 'Write HTML, CSS and JavaScript with an isolated preview. Run, copy and download your work. Free browser-based editor with no registration.'),
     );

@@ -10,7 +10,7 @@
   function invalidate() { generation++; cancel(); loaded = false; json = ''; result.hidden = true; $('[data-output]').value = ''; if ($('[data-preview]')) $('[data-preview]').replaceChildren(); if ($('[data-fields]')) $('[data-fields]').replaceChildren(); if ($('[data-config]')) $('[data-config]').hidden = true; }
   function warnings(items) { $('[data-warnings]').textContent = (items || []).join(' '); }
   function run(payload, done) {
-    cancel(); status('Processing locallyâ€¦'); root.setAttribute('aria-busy', 'true'); $$('[data-work]').forEach(b => b.disabled = true); $('[data-action="cancel"]').hidden = false;
+    cancel(); status('Processing locally…'); root.setAttribute('aria-busy', 'true'); $$('[data-work]').forEach(b => b.disabled = true); $('[data-action="cancel"]').hidden = false;
     try { worker = new Worker(root.dataset.worker); const active = worker;
       worker.onmessage = event => { if (active !== worker) return; const r = event.data; cancel(); if (!r.ok) { status(r.error, true); return; } done(r); };
       worker.onerror = () => { if (active !== worker) return; cancel(); status('The worker could not finish. Try a smaller input or reload this page.', true); };
@@ -47,7 +47,7 @@
     const fields = $$('[data-header]'), names = fields.map(e => e.value); fields.forEach(e => e.setAttribute('aria-invalid', !e.value.trim() || names.filter(n => n === e.value).length > 1 ? 'true' : 'false'));
     if (fields.some(e => e.getAttribute('aria-invalid') === 'true')) { status('Use unique, nonempty field names before generating JSON.', true); return; }
     const p = payload('export'); p.options = { headers: names, firstRow: $('[data-first-row]').checked, typed: $('[data-types]').checked };
-    run(p, r => { show(r.json, 'json'); warnings(r.warnings); const table = $('[data-preview]'); table.replaceChildren(); const caption = document.createElement('caption'); caption.textContent = r.count + ' records Â· preview up to 100 rows and 50 columns'; table.append(caption); const head = document.createElement('tr'); r.keys.forEach(k => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = k; head.append(th); }); table.append(head); r.preview.forEach(row => { const tr = document.createElement('tr'); r.keys.forEach(k => { const td = document.createElement('td'); td.textContent = row[k] === null ? 'null' : String(row[k]); tr.append(td); }); table.append(tr); }); status('Generated ' + r.count + ' JSON records locally.'); });
+    run(p, r => { show(r.json, 'json'); warnings(r.warnings); const table = $('[data-preview]'); table.replaceChildren(); const caption = document.createElement('caption'); caption.textContent = r.count + ' records · preview up to 100 rows and 50 columns'; table.append(caption); const head = document.createElement('tr'); r.keys.forEach(k => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = k; head.append(th); }); table.append(head); r.preview.forEach(row => { const tr = document.createElement('tr'); r.keys.forEach(k => { const td = document.createElement('td'); td.textContent = row[k] === null ? 'null' : String(row[k]); tr.append(td); }); table.append(tr); }); status('Generated ' + r.count + ' JSON records locally.'); });
   }
   if (root.dataset.kind === 'import') {
     ['[data-first-row]', '[data-sheet]', '[data-delimiter]'].forEach(s => $(s).addEventListener('change', () => { invalidate(); status('Settings changed. Load and preview again.'); }));
